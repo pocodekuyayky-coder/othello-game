@@ -26,12 +26,12 @@ const CORNERS = [[0,0],[0,7],[7,0],[7,7]];
 const DANGER = [[0,1],[1,0],[1,1],[0,6],[1,6],[1,7],[6,0],[6,1],[7,1],[6,6],[6,7],[7,6]];
 
 const STRATEGIES = [
-  { id: "max",      name: "最大獲得枚数", emoji: "🔢", desc: "1手で最も多くの石を取る手を選ぶ",           color: "#4a9eff" },
-  { id: "corner",   name: "角優先",       emoji: "🎯", desc: "角 → 端 → 最大獲得の順で優先",             color: "#ff6b6b" },
-  { id: "avoid",    name: "危険マス回避", emoji: "⚠️", desc: "角の隣（C/Xマス）を避けながら手を選ぶ",   color: "#ffa94d" },
-  { id: "minimum",  name: "最小獲得枚数", emoji: "🤏", desc: "序盤はあえて少なく取り手数を温存",         color: "#69db7c" },
-  { id: "mobility", name: "手数最小化",   emoji: "🔒", desc: "相手の次の選択肢を最小化する",             color: "#da77f2" },
-  { id: "weighted", name: "重み付き盤面", emoji: "⚖️", desc: "各マスの戦略的価値で評価する最強戦略",     color: "#d4af37" },
+  { id: "max",      name: "最大獲得枚数", emoji: "🔢", desc: "1手で最も多くの石を取る手を選ぶ",         color: "#52b788" },
+  { id: "corner",   name: "角優先",       emoji: "🎯", desc: "角 → 端 → 最大獲得の順で優先",           color: "#74c69d" },
+  { id: "avoid",    name: "危険マス回避", emoji: "⚠️", desc: "角の隣（C/Xマス）を避けながら手を選ぶ", color: "#95d5b2" },
+  { id: "minimum",  name: "最小獲得枚数", emoji: "🤏", desc: "序盤はあえて少なく取り手数を温存",       color: "#b7e4c7" },
+  { id: "mobility", name: "手数最小化",   emoji: "🔒", desc: "相手の次の選択肢を最小化する",           color: "#40916c" },
+  { id: "weighted", name: "重み付き盤面", emoji: "⚖️", desc: "各マスの戦略的価値で評価する最強戦略",   color: "#d4af37" },
 ];
 
 function createInitialBoard() {
@@ -223,7 +223,7 @@ export default function OthelloGame() {
   return (
     <div style={{
       minHeight: "100vh",
-      background: "linear-gradient(135deg, #080810 0%, #0f0f1e 50%, #080810 100%)",
+      background: "linear-gradient(160deg, #081c0e 0%, #1b4332 40%, #081c0e 100%)",
       display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
       fontFamily: "'Georgia', serif", padding: "16px", userSelect: "none",
     }}>
@@ -234,8 +234,8 @@ export default function OthelloGame() {
           100% { transform: scale(1); opacity: 1; }
         }
         @keyframes pulse {
-          0%, 100% { opacity: 0.25; transform: scale(0.55); }
-          50% { opacity: 0.65; transform: scale(0.72); }
+          0%, 100% { opacity: 0.3; transform: scale(0.55); }
+          50% { opacity: 0.8; transform: scale(0.75); }
         }
         @keyframes shimmer {
           0% { background-position: -200% center; }
@@ -247,37 +247,43 @@ export default function OthelloGame() {
         }
         @keyframes slideDown {
           from { opacity: 0; transform: translateX(-50%) translateY(-8px) scale(0.97); }
-          to   { opacity: 1; transform: translateX(-50%) translateY(0)    scale(1); }
+          to   { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
         }
-        .cell:hover { background: rgba(255,255,255,0.03) !important; }
-        .topbtn:hover { opacity: 0.8; transform: translateY(-1px); }
+        .cell:hover { background: rgba(178,223,193,0.08) !important; }
+        .topbtn:hover { opacity: 0.85; transform: translateY(-1px); }
         .topbtn:active { transform: translateY(0); }
-        .stratrow:hover { background: rgba(255,255,255,0.04) !important; border-color: rgba(212,175,55,0.3) !important; }
+        .stratrow:hover { background: rgba(178,223,193,0.06) !important; border-color: rgba(149,213,178,0.4) !important; }
       `}</style>
+
+      {/* Rounded font */}
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700&display=swap" rel="stylesheet" />
 
       {/* Title */}
       <h1 style={{
-        fontSize: "2.2rem", fontWeight: "400", letterSpacing: "0.5em",
+        fontSize: "2.6rem", fontWeight: "700", letterSpacing: "0.35em",
+        fontFamily: "'M PLUS Rounded 1c', sans-serif",
         color: "transparent",
-        background: "linear-gradient(90deg, #d4af37, #f5e27a, #d4af37)",
+        background: "linear-gradient(90deg, #52b788, #b7e4c7, #52b788)",
         backgroundSize: "200% auto",
         WebkitBackgroundClip: "text", backgroundClip: "text",
-        animation: "shimmer 3s linear infinite",
-        margin: "0 0 2px 0", textTransform: "uppercase",
+        animation: "shimmer 4s linear infinite",
+        margin: "0 0 3px 0",
       }}>オセロ</h1>
-      <div style={{ fontSize: "0.6rem", letterSpacing: "0.35em", color: "#383838", marginBottom: "18px" }}>REVERSI</div>
+      <div style={{ fontSize: "0.6rem", letterSpacing: "0.4em", color: "#2d6a4f", marginBottom: "20px" }}>REVERSI</div>
 
       {/* Mode toggle */}
       <div style={{ display: "flex", gap: "8px", marginBottom: "12px" }}>
         {[true, false].map(mode => (
           <button key={String(mode)} className="topbtn" onClick={() => { setVsAI(mode); reset(); }} style={{
-            padding: "5px 16px",
-            background: vsAI === mode ? "linear-gradient(135deg, #d4af37, #b8962e)" : "transparent",
-            color: vsAI === mode ? "#080810" : "#444",
-            border: `1px solid ${vsAI === mode ? "#d4af37" : "#222"}`,
+            padding: "6px 18px",
+            background: vsAI === mode ? "linear-gradient(135deg, #52b788, #40916c)" : "transparent",
+            color: vsAI === mode ? "#081c0e" : "#52b788",
+            border: `1px solid ${vsAI === mode ? "#52b788" : "#2d6a4f"}`,
             borderRadius: "20px", cursor: "pointer",
-            fontSize: "0.7rem", letterSpacing: "0.1em",
+            fontSize: "0.72rem", letterSpacing: "0.1em",
             transition: "all 0.2s", fontFamily: "inherit",
+            fontWeight: vsAI === mode ? "bold" : "normal",
           }}>{mode ? "vs CPU" : "2人対戦"}</button>
         ))}
       </div>
@@ -288,28 +294,28 @@ export default function OthelloGame() {
           <button className="topbtn" onClick={() => setShowPicker(p => !p)} style={{
             display: "flex", alignItems: "center", gap: "8px",
             padding: "7px 16px",
-            background: "rgba(255,255,255,0.03)",
-            border: `1px solid ${strat.color}40`,
+            background: "rgba(45,106,79,0.3)",
+            border: `1px solid ${strat.color}55`,
             borderRadius: "10px", cursor: "pointer",
-            color: "#bbb", fontFamily: "inherit",
+            color: "#95d5b2", fontFamily: "inherit",
             fontSize: "0.78rem", letterSpacing: "0.04em",
             transition: "all 0.2s",
           }}>
             <span>{strat.emoji}</span>
-            <span style={{ color: "#555" }}>CPU戦略：</span>
+            <span style={{ color: "#52b788" }}>CPU戦略：</span>
             <span style={{ color: strat.color, fontWeight: "bold" }}>{strat.name}</span>
-            <span style={{ color: "#333", fontSize: "0.65rem" }}>{showPicker ? "▲" : "▼"}</span>
+            <span style={{ color: "#2d6a4f", fontSize: "0.65rem" }}>{showPicker ? "▲" : "▼"}</span>
           </button>
 
           {showPicker && (
             <div style={{
               position: "absolute", top: "calc(100% + 8px)", left: "50%",
               transform: "translateX(-50%)",
-              background: "#0e0e1c",
-              border: "1px solid rgba(212,175,55,0.18)",
+              background: "#0d2818",
+              border: "1px solid rgba(82,183,136,0.25)",
               borderRadius: "12px", padding: "8px",
               minWidth: "300px",
-              boxShadow: "0 20px 60px rgba(0,0,0,0.95)",
+              boxShadow: "0 20px 60px rgba(0,0,0,0.8)",
               animation: "slideDown 0.2s ease",
             }}>
               {STRATEGIES.map(s => (
@@ -318,8 +324,8 @@ export default function OthelloGame() {
                   style={{
                     display: "flex", alignItems: "center", gap: "10px",
                     width: "100%", padding: "9px 11px",
-                    background: strategy === s.id ? `${s.color}12` : "transparent",
-                    border: `1px solid ${strategy === s.id ? s.color + "44" : "transparent"}`,
+                    background: strategy === s.id ? `${s.color}18` : "transparent",
+                    border: `1px solid ${strategy === s.id ? s.color + "55" : "transparent"}`,
                     borderRadius: "8px", cursor: "pointer",
                     marginBottom: "3px", transition: "all 0.15s",
                     textAlign: "left", fontFamily: "inherit",
@@ -327,7 +333,7 @@ export default function OthelloGame() {
                   <span style={{ fontSize: "1.1rem", lineHeight: 1, minWidth: "22px" }}>{s.emoji}</span>
                   <div style={{ flex: 1 }}>
                     <div style={{ color: s.color, fontSize: "0.8rem", fontWeight: "bold", marginBottom: "1px" }}>{s.name}</div>
-                    <div style={{ color: "#404040", fontSize: "0.66rem" }}>{s.desc}</div>
+                    <div style={{ color: "#2d6a4f", fontSize: "0.66rem" }}>{s.desc}</div>
                   </div>
                   {strategy === s.id && <span style={{ color: s.color, fontSize: "0.75rem" }}>✓</span>}
                 </button>
@@ -345,31 +351,32 @@ export default function OthelloGame() {
         ].map(({ player, count, label, active }) => (
           <div key={player} style={{
             display: "flex", alignItems: "center", gap: "8px",
-            padding: "7px 16px",
-            background: active ? `${strat.color}0e` : "rgba(255,255,255,0.02)",
-            border: `1px solid ${active ? strat.color + "40" : "rgba(255,255,255,0.04)"}`,
+            padding: "8px 18px",
+            background: active ? "rgba(82,183,136,0.12)" : "rgba(45,106,79,0.15)",
+            border: `1px solid ${active ? strat.color + "60" : "rgba(45,106,79,0.4)"}`,
             borderRadius: "10px", transition: "all 0.3s",
           }}>
             <div style={{
-              width: "22px", height: "22px", borderRadius: "50%",
+              width: "24px", height: "24px", borderRadius: "50%",
               background: player === BLACK
-                ? "radial-gradient(circle at 35% 35%, #555, #000)"
-                : "radial-gradient(circle at 35% 35%, #fff, #ccc)",
+                ? "radial-gradient(circle at 35% 35%, #444, #111)"
+                : "radial-gradient(circle at 35% 35%, #fff, #ddd)",
               boxShadow: player === BLACK
-                ? "0 2px 6px rgba(0,0,0,0.9), inset 0 1px 2px rgba(255,255,255,0.1)"
-                : "0 2px 6px rgba(0,0,0,0.5), inset 0 1px 2px rgba(255,255,255,0.8)",
+                ? "0 2px 8px rgba(0,0,0,0.6), inset 0 1px 2px rgba(255,255,255,0.1)"
+                : "0 2px 8px rgba(0,0,0,0.3), inset 0 1px 3px rgba(255,255,255,0.9)",
             }} />
-            <span style={{ color: "#444", fontSize: "0.72rem" }}>{label}</span>
+            <span style={{ color: "#52b788", fontSize: "0.75rem" }}>{label}</span>
             <span style={{
-              color: active ? strat.color : "#666",
-              fontSize: "1.35rem", fontWeight: "bold",
-              minWidth: "24px", textAlign: "center", transition: "color 0.3s",
+              color: active ? strat.color : "#40916c",
+              fontSize: "1.4rem", fontWeight: "bold",
+              minWidth: "26px", textAlign: "center", transition: "color 0.3s",
             }}>{count}</span>
             {active && !gameOver && (
               <div style={{
-                width: "5px", height: "5px", borderRadius: "50%",
-                background: strat.color, boxShadow: `0 0 6px ${strat.color}`,
-                animation: "pulse 1s ease-in-out infinite",
+                width: "6px", height: "6px", borderRadius: "50%",
+                background: strat.color,
+                boxShadow: `0 0 8px ${strat.color}`,
+                animation: "pulse 1.2s ease-in-out infinite",
               }} />
             )}
           </div>
@@ -379,12 +386,12 @@ export default function OthelloGame() {
       {/* Banner */}
       {(skipped || gameOver) && (
         <div style={{
-          marginBottom: "10px", padding: "6px 20px",
-          background: gameOver ? "rgba(212,175,55,0.08)" : "rgba(255,100,80,0.07)",
-          border: `1px solid ${gameOver ? "rgba(212,175,55,0.25)" : "rgba(255,100,80,0.18)"}`,
+          marginBottom: "12px", padding: "7px 24px",
+          background: gameOver ? "rgba(82,183,136,0.12)" : "rgba(116,198,157,0.08)",
+          border: `1px solid ${gameOver ? "rgba(82,183,136,0.4)" : "rgba(116,198,157,0.25)"}`,
           borderRadius: "8px",
-          color: gameOver ? "#d4af37" : "#ff8870",
-          fontSize: "0.8rem", letterSpacing: "0.12em",
+          color: gameOver ? "#74c69d" : "#95d5b2",
+          fontSize: "0.82rem", letterSpacing: "0.12em",
           animation: "fadeIn 0.3s ease", textAlign: "center",
         }}>
           {gameOver
@@ -395,54 +402,58 @@ export default function OthelloGame() {
 
       {/* Board */}
       <div onClick={() => showPicker && setShowPicker(false)} style={{
-        padding: "11px",
-        background: "linear-gradient(135deg, #152815, #0b1e0b)",
-        borderRadius: "14px",
-        boxShadow: `0 20px 60px rgba(0,0,0,0.9), 0 0 0 1px ${strat.color}1a, inset 0 1px 0 rgba(255,255,255,0.03)`,
+        padding: "14px",
+        background: "linear-gradient(145deg, #1b4332, #2d6a4f)",
+        borderRadius: "16px",
+        boxShadow: `0 24px 64px rgba(0,0,0,0.6), 0 0 0 2px rgba(82,183,136,0.2), inset 0 1px 0 rgba(183,228,199,0.1)`,
         transition: "box-shadow 0.5s",
       }}>
-        <div style={{ display: "flex", paddingLeft: "19px", marginBottom: "2px" }}>
+        {/* Column labels */}
+        <div style={{ display: "flex", paddingLeft: "20px", marginBottom: "3px" }}>
           {"ABCDEFGH".split("").map(l => (
-            <div key={l} style={{ width: "48px", textAlign: "center", fontSize: "0.52rem", color: `${strat.color}44` }}>{l}</div>
+            <div key={l} style={{ width: "50px", textAlign: "center", fontSize: "0.55rem", color: "rgba(149,213,178,0.5)", letterSpacing: "0.1em" }}>{l}</div>
           ))}
         </div>
         {board.map((row, r) => (
           <div key={r} style={{ display: "flex", alignItems: "center" }}>
-            <div style={{ width: "15px", textAlign: "center", fontSize: "0.52rem", color: `${strat.color}44`, marginRight: "4px" }}>{r+1}</div>
+            <div style={{ width: "16px", textAlign: "center", fontSize: "0.55rem", color: "rgba(149,213,178,0.5)", marginRight: "4px" }}>{r+1}</div>
             {row.map((cell, c) => {
               const valid = isValidCell(r, c);
               const last = lastMove && lastMove[0] === r && lastMove[1] === c;
               return (
                 <div key={c} className="cell" onClick={() => handleCellClick(r, c)} style={{
-                  width: "48px", height: "48px",
+                  width: "50px", height: "50px",
                   display: "flex", alignItems: "center", justifyContent: "center",
                   position: "relative",
                   cursor: valid && !(vsAI && currentPlayer === WHITE) && !showPicker ? "pointer" : "default",
-                  background: last ? `${strat.color}0c` : "transparent",
-                  borderRight: c < 7 ? "1px solid rgba(0,65,0,0.5)" : "none",
-                  borderBottom: r < 7 ? "1px solid rgba(0,65,0,0.5)" : "none",
+                  background: last ? "rgba(149,213,178,0.1)" : "transparent",
+                  borderRight: c < 7 ? "1px solid rgba(27,67,50,0.7)" : "none",
+                  borderBottom: r < 7 ? "1px solid rgba(27,67,50,0.7)" : "none",
                   transition: "background 0.2s",
                 }}>
+                  {/* Star points */}
                   {[2,6].includes(r) && [2,6].includes(c) && (
-                    <div style={{ position: "absolute", width: "4px", height: "4px", borderRadius: "50%", background: `${strat.color}28`, pointerEvents: "none" }} />
+                    <div style={{ position: "absolute", width: "5px", height: "5px", borderRadius: "50%", background: "rgba(82,183,136,0.35)", pointerEvents: "none" }} />
                   )}
+                  {/* Hint dot */}
                   {valid && cell === EMPTY && (
                     <div style={{
-                      position: "absolute", width: "12px", height: "12px", borderRadius: "50%",
-                      background: currentPlayer === BLACK ? "rgba(30,30,30,0.55)" : "rgba(235,235,235,0.55)",
-                      border: `2px solid ${currentPlayer === BLACK ? "rgba(100,100,100,0.45)" : "rgba(200,200,200,0.45)"}`,
+                      position: "absolute", width: "14px", height: "14px", borderRadius: "50%",
+                      background: currentPlayer === BLACK ? "rgba(17,34,17,0.6)" : "rgba(220,240,220,0.6)",
+                      border: `2px solid ${currentPlayer === BLACK ? "rgba(82,183,136,0.5)" : "rgba(183,228,199,0.6)"}`,
                       animation: "pulse 2s ease-in-out infinite", pointerEvents: "none",
                     }} />
                   )}
+                  {/* Piece */}
                   {cell !== EMPTY && (
                     <div style={{
-                      width: "38px", height: "38px", borderRadius: "50%",
+                      width: "40px", height: "40px", borderRadius: "50%",
                       background: cell === BLACK
-                        ? "radial-gradient(circle at 35% 30%, #5a5a5a, #161616 55%, #000)"
-                        : "radial-gradient(circle at 35% 30%, #ffffff, #ddd 55%, #bbb)",
+                        ? "radial-gradient(circle at 35% 30%, #4a4a4a, #141414 55%, #000)"
+                        : "radial-gradient(circle at 35% 30%, #ffffff, #e8e8e8 55%, #ccc)",
                       boxShadow: cell === BLACK
-                        ? "0 4px 10px rgba(0,0,0,0.95), inset 0 1px 3px rgba(255,255,255,0.12)"
-                        : "0 4px 10px rgba(0,0,0,0.5), inset 0 2px 4px rgba(255,255,255,0.9)",
+                        ? "0 4px 12px rgba(0,0,0,0.8), inset 0 1px 3px rgba(255,255,255,0.1)"
+                        : "0 4px 12px rgba(0,0,0,0.3), inset 0 2px 5px rgba(255,255,255,0.95), inset 0 -1px 2px rgba(0,0,0,0.1)",
                       animation: last ? "placePiece 0.32s cubic-bezier(0.175,0.885,0.32,1.275)" : undefined,
                     }} />
                   )}
@@ -453,16 +464,17 @@ export default function OthelloGame() {
         ))}
       </div>
 
+      {/* Reset */}
       <button className="topbtn" onClick={reset} style={{
-        marginTop: "18px", padding: "8px 28px",
-        background: `linear-gradient(135deg, ${strat.color}, ${strat.color}cc)`,
-        color: "#080810", border: "none", borderRadius: "20px", cursor: "pointer",
-        fontSize: "0.78rem", fontWeight: "bold", letterSpacing: "0.2em",
+        marginTop: "20px", padding: "9px 32px",
+        background: "linear-gradient(135deg, #52b788, #40916c)",
+        color: "#081c0e", border: "none", borderRadius: "22px", cursor: "pointer",
+        fontSize: "0.8rem", fontWeight: "bold", letterSpacing: "0.2em",
         fontFamily: "inherit", textTransform: "uppercase",
-        transition: "all 0.2s", boxShadow: `0 4px 14px ${strat.color}38`,
+        transition: "all 0.2s", boxShadow: "0 4px 16px rgba(82,183,136,0.35)",
       }}>リセット</button>
 
-      <div style={{ marginTop: "10px", fontSize: "0.58rem", color: "#2e2e2e", letterSpacing: "0.1em", textAlign: "center" }}>
+      <div style={{ marginTop: "12px", fontSize: "0.6rem", color: "#2d6a4f", letterSpacing: "0.12em", textAlign: "center" }}>
         {vsAI ? `黒 = あなた　白 = CPU（${strat.name}）` : "黒 → 白 → 交互にプレイ"}
       </div>
     </div>
