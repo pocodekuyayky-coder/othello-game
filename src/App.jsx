@@ -228,6 +228,7 @@ export default function OthelloGame() {
       fontFamily: "'Georgia', serif", padding: "16px", userSelect: "none",
     }}>
       <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700&display=swap');
         @keyframes placePiece {
           0% { transform: scale(0) rotateY(90deg); opacity: 0; }
           60% { transform: scale(1.12); }
@@ -235,7 +236,7 @@ export default function OthelloGame() {
         }
         @keyframes pulse {
           0%, 100% { opacity: 0.3; transform: scale(0.55); }
-          50% { opacity: 0.8; transform: scale(0.75); }
+          50% { opacity: 0.85; transform: scale(0.78); }
         }
         @keyframes shimmer {
           0% { background-position: -200% center; }
@@ -249,15 +250,11 @@ export default function OthelloGame() {
           from { opacity: 0; transform: translateX(-50%) translateY(-8px) scale(0.97); }
           to   { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
         }
-        .cell:hover { background: rgba(178,223,193,0.08) !important; }
+        .cell:hover { background: rgba(116,198,157,0.18) !important; }
         .topbtn:hover { opacity: 0.85; transform: translateY(-1px); }
         .topbtn:active { transform: translateY(0); }
         .stratrow:hover { background: rgba(178,223,193,0.06) !important; border-color: rgba(149,213,178,0.4) !important; }
       `}</style>
-
-      {/* Rounded font */}
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700&display=swap" rel="stylesheet" />
 
       {/* Title */}
       <h1 style={{
@@ -374,8 +371,7 @@ export default function OthelloGame() {
             {active && !gameOver && (
               <div style={{
                 width: "6px", height: "6px", borderRadius: "50%",
-                background: strat.color,
-                boxShadow: `0 0 8px ${strat.color}`,
+                background: strat.color, boxShadow: `0 0 8px ${strat.color}`,
                 animation: "pulse 1.2s ease-in-out infinite",
               }} />
             )}
@@ -400,68 +396,76 @@ export default function OthelloGame() {
         </div>
       )}
 
-      {/* Board */}
+      {/* Board outer frame */}
       <div onClick={() => showPicker && setShowPicker(false)} style={{
-        padding: "14px",
-        background: "linear-gradient(145deg, #1b4332, #2d6a4f)",
-        borderRadius: "16px",
-        boxShadow: `0 24px 64px rgba(0,0,0,0.6), 0 0 0 2px rgba(82,183,136,0.2), inset 0 1px 0 rgba(183,228,199,0.1)`,
+        padding: "5px",
+        background: "#0a2016",
+        borderRadius: "18px",
+        boxShadow: "0 24px 64px rgba(0,0,0,0.75), 0 0 0 3px #95d5b2, 0 0 0 6px #1b4332",
         transition: "box-shadow 0.5s",
       }}>
-        {/* Column labels */}
-        <div style={{ display: "flex", paddingLeft: "20px", marginBottom: "3px" }}>
-          {"ABCDEFGH".split("").map(l => (
-            <div key={l} style={{ width: "50px", textAlign: "center", fontSize: "0.55rem", color: "rgba(149,213,178,0.5)", letterSpacing: "0.1em" }}>{l}</div>
+        {/* Board inner */}
+        <div style={{
+          padding: "10px",
+          background: "#1a3d2a",
+          borderRadius: "14px",
+          border: "2px solid #52b788",
+        }}>
+          {/* Column labels */}
+          <div style={{ display: "flex", paddingLeft: "20px", marginBottom: "4px" }}>
+            {"ABCDEFGH".split("").map(l => (
+              <div key={l} style={{ width: "50px", textAlign: "center", fontSize: "0.58rem", color: "#74c69d", letterSpacing: "0.1em", fontWeight: "bold" }}>{l}</div>
+            ))}
+          </div>
+          {board.map((row, r) => (
+            <div key={r} style={{ display: "flex", alignItems: "center" }}>
+              <div style={{ width: "16px", textAlign: "center", fontSize: "0.58rem", color: "#74c69d", marginRight: "4px", fontWeight: "bold" }}>{r + 1}</div>
+              {row.map((cell, c) => {
+                const valid = isValidCell(r, c);
+                const last = lastMove && lastMove[0] === r && lastMove[1] === c;
+                return (
+                  <div key={c} className="cell" onClick={() => handleCellClick(r, c)} style={{
+                    width: "50px", height: "50px",
+                    display: "flex", alignItems: "center", justifyContent: "center",
+                    position: "relative",
+                    cursor: valid && !(vsAI && currentPlayer === WHITE) && !showPicker ? "pointer" : "default",
+                    background: last ? "rgba(116,198,157,0.2)" : "#3a7a5a",
+                    borderRight: c < 7 ? "2px solid #1a3d2a" : "none",
+                    borderBottom: r < 7 ? "2px solid #1a3d2a" : "none",
+                    transition: "background 0.2s",
+                  }}>
+                    {/* Star points */}
+                    {[2, 6].includes(r) && [2, 6].includes(c) && (
+                      <div style={{ position: "absolute", width: "6px", height: "6px", borderRadius: "50%", background: "#1a3d2a", pointerEvents: "none" }} />
+                    )}
+                    {/* Hint dot */}
+                    {valid && cell === EMPTY && (
+                      <div style={{
+                        position: "absolute", width: "14px", height: "14px", borderRadius: "50%",
+                        background: currentPlayer === BLACK ? "rgba(10,20,10,0.65)" : "rgba(220,245,220,0.65)",
+                        border: `2px solid ${currentPlayer === BLACK ? "rgba(82,183,136,0.8)" : "rgba(200,235,200,0.9)"}`,
+                        animation: "pulse 2s ease-in-out infinite", pointerEvents: "none",
+                      }} />
+                    )}
+                    {/* Piece */}
+                    {cell !== EMPTY && (
+                      <div style={{
+                        width: "42px", height: "42px", borderRadius: "50%",
+                        background: cell === BLACK
+                          ? "radial-gradient(circle at 35% 30%, #5a5a5a, #141414 55%, #000)"
+                          : "radial-gradient(circle at 35% 30%, #ffffff, #ececec 55%, #d0d0d0)",
+                        boxShadow: cell === BLACK
+                          ? "0 5px 14px rgba(0,0,0,0.9), inset 0 1px 3px rgba(255,255,255,0.15)"
+                          : "0 5px 14px rgba(0,0,0,0.4), inset 0 2px 6px rgba(255,255,255,1), inset 0 -1px 3px rgba(0,0,0,0.12)",
+                        animation: last ? "placePiece 0.32s cubic-bezier(0.175,0.885,0.32,1.275)" : undefined,
+                      }} />
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           ))}
         </div>
-        {board.map((row, r) => (
-          <div key={r} style={{ display: "flex", alignItems: "center" }}>
-            <div style={{ width: "16px", textAlign: "center", fontSize: "0.55rem", color: "rgba(149,213,178,0.5)", marginRight: "4px" }}>{r+1}</div>
-            {row.map((cell, c) => {
-              const valid = isValidCell(r, c);
-              const last = lastMove && lastMove[0] === r && lastMove[1] === c;
-              return (
-                <div key={c} className="cell" onClick={() => handleCellClick(r, c)} style={{
-                  width: "50px", height: "50px",
-                  display: "flex", alignItems: "center", justifyContent: "center",
-                  position: "relative",
-                  cursor: valid && !(vsAI && currentPlayer === WHITE) && !showPicker ? "pointer" : "default",
-                  background: last ? "rgba(149,213,178,0.1)" : "transparent",
-                  borderRight: c < 7 ? "1px solid rgba(27,67,50,0.7)" : "none",
-                  borderBottom: r < 7 ? "1px solid rgba(27,67,50,0.7)" : "none",
-                  transition: "background 0.2s",
-                }}>
-                  {/* Star points */}
-                  {[2,6].includes(r) && [2,6].includes(c) && (
-                    <div style={{ position: "absolute", width: "5px", height: "5px", borderRadius: "50%", background: "rgba(82,183,136,0.35)", pointerEvents: "none" }} />
-                  )}
-                  {/* Hint dot */}
-                  {valid && cell === EMPTY && (
-                    <div style={{
-                      position: "absolute", width: "14px", height: "14px", borderRadius: "50%",
-                      background: currentPlayer === BLACK ? "rgba(17,34,17,0.6)" : "rgba(220,240,220,0.6)",
-                      border: `2px solid ${currentPlayer === BLACK ? "rgba(82,183,136,0.5)" : "rgba(183,228,199,0.6)"}`,
-                      animation: "pulse 2s ease-in-out infinite", pointerEvents: "none",
-                    }} />
-                  )}
-                  {/* Piece */}
-                  {cell !== EMPTY && (
-                    <div style={{
-                      width: "40px", height: "40px", borderRadius: "50%",
-                      background: cell === BLACK
-                        ? "radial-gradient(circle at 35% 30%, #4a4a4a, #141414 55%, #000)"
-                        : "radial-gradient(circle at 35% 30%, #ffffff, #e8e8e8 55%, #ccc)",
-                      boxShadow: cell === BLACK
-                        ? "0 4px 12px rgba(0,0,0,0.8), inset 0 1px 3px rgba(255,255,255,0.1)"
-                        : "0 4px 12px rgba(0,0,0,0.3), inset 0 2px 5px rgba(255,255,255,0.95), inset 0 -1px 2px rgba(0,0,0,0.1)",
-                      animation: last ? "placePiece 0.32s cubic-bezier(0.175,0.885,0.32,1.275)" : undefined,
-                    }} />
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        ))}
       </div>
 
       {/* Reset */}
